@@ -1,8 +1,11 @@
 from typing import Literal
 import ollama
 from pydantic import BaseModel
+from pathlib import Path
+
 
 MODEL = "qwen3.5:4b"
+OUTPUT_PATH = Path("output/extracted_receipt.json")
 
 
 class ReceiptItem(BaseModel):
@@ -48,7 +51,13 @@ def main() -> None:
     """
 
     receipt = parse_receipt(sample_receipt)
-    print(receipt.model_dump_json(indent=2))
+    json_output = receipt.model_dump_json(indent=2)
+
+    print(json_output)
+
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(json_output, encoding="utf-8")
+    print(f"\nSaved JSON output to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":

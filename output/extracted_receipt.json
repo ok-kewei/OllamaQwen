@@ -1,0 +1,24 @@
+{
+  "merchant": "KOPI & TOAST CAFE",
+  "date": "03 Dec 2026",
+  "currency": "SGD",
+  "category": "Food & Dining",
+  "items": [
+    {
+      "name": "Kaya Butter Toast Set",
+      "quantity": 2,
+      "price": 9.6
+    },
+    {
+      "name": "Iced Kopi C Kosong",
+      "quantity": 1,
+      "price": 2.4
+    },
+    {
+      "name": "Soft Boiled Eggs (2 pcs)",
+      "quantity": 1,
+      "price": 2.2
+    }
+  ],
+  "total_amount": 14.2
+}
