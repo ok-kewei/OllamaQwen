@@ -12,6 +12,53 @@ A lightweight, practical reference repository demonstrating core local LLM engin
 | 3|`tool_calling_agent.py` | **Local Function / Tool Calling** | Giving a local model access to Python system tools and handling the tool-call execution loop |
 
 ---
+## Result: Sample Output
+
+### Structured Receipt Extraction (`structured_extractor.py`)
+Running `uv run structured_extractor.py` parses raw receipt text into a validated Pydantic model and saves a copy to `output/extracted_receipt.json`:
+
+```json
+{
+  "merchant": "KOPI & TOAST CAFE - Bugis Junction",
+  "date": "2026-12-03",
+  "currency": "SGD",
+  "category": "Food & Dining",
+  "items": [
+    {
+      "name": "Kaya Butter Toast Set",
+      "quantity": 2,
+      "price": 9.6
+    },
+    {
+      "name": "Iced Kopi C Kosong",
+      "quantity": 1,
+      "price": 2.4
+    },
+    {
+      "name": "Soft Boiled Eggs (2 pcs)",
+      "quantity": 1,
+      "price": 2.2
+    }
+  ],
+  "total_amount": 14.2
+}
+```
+
+### Local Tool Calling (`tool_calling_agent.py`)
+Running `uv run 03_tool_calling_agent.py` lets the local model invoke Python functions and summarize the results:
+
+```text
+[Tool Call] get_disk_usage({'path': '/'})
+[Tool Output] Path: / | Total: 467 GB, Used: 142 GB, Free: 325 GB
+
+[Tool Call] get_system_info({})
+[Tool Output] OS: Linux 6.8.0-49-generic (x86_64), Python: 3.12.7
+
+AI: You are running Linux (x86_64) with Python 3.12.7, and you have 325 GB of free disk space remaining out of 467 GB on '/'.
+```
+
+
+
 ## Why Run LLMs Locally with Ollama?
 
 Cloud APIs (OpenAI, Anthropic, Gemini) are ideal for complex reasoning at scale, but running quantized models locally via **Ollama** unlocks key advantages for developer workflows and privacy-sensitive workloads:
