@@ -1,6 +1,6 @@
-# Local LLM Inference Patterns with Ollama & Python
+# Local LLM Inference with Qwen in Ollama
 
-A lightweight, practical reference repository demonstrating core local LLM engineering patterns using **Ollama**, **Python**, and **Pydantic**—running 100% offline on consumer GPU hardware (6 GB VRAM).
+Practical local LLM workflows (streaming chat, Pydantic structured extraction, and tool calling) running **Qwen3.5** locally via **Ollama** and **Python** on consumer GPU hardware (6 GB VRAM).
 
 
 ## What's Inside
@@ -61,13 +61,14 @@ AI: You are running Linux (x86_64) with Python 3.12.7, and you have 325 GB of fr
 
 ## Why Run LLMs Locally with Ollama?
 
-Cloud APIs (OpenAI, Anthropic, Gemini) are ideal for complex reasoning at scale, but running quantized models locally via **Ollama** unlocks key advantages for developer workflows and privacy-sensitive workloads:
+Running LLMs locally with **Ollama** offers several benefits, especially for development and privacy-sensitive workloads:
 
-- **100% Data Privacy**: Sensitive documents (like financial receipts in `02_structured_extractor.py` or internal logs) never leave your machine—making local inference ideal for PDPA/GDPR compliance and air-gapped environments.
-- **Zero Per-Token API Cost**: Prototype, run batch extraction jobs, and iterate on prompts unlimited times without worrying about API rate limits or surprise billing.
-- **Offline & Low-Latency Execution**: Works without an internet connection and eliminates network round-trip latency once the model weights are loaded into GPU VRAM.
-- **Drop-In API Compatibility**: Ollama exposes both a native REST/Python SDK (`127.0.0.1:11434`) and an OpenAI-compatible `/v1` endpoint, allowing seamless switching between local development and cloud production models.
-
+- **Data Privacy:** Keep sensitive documents and data on your local machine.
+- **No API Costs:** Experiment and run batch tasks without per-token cloud API charges.
+- **Offline Access:** Run models without an internet connection after downloading them.
+- **Easy Integration:** Use Ollama's REST API or OpenAI-compatible `/v1` endpoint to integrate local models into applications.
+- **Local Inference:** Avoid external network round trips, with performance depending on your hardware and model size.
+- **Efficient Model Deployment:** Run quantized LLMs with reduced memory requirements, making it possible to deploy larger models on consumer hardware with limited RAM or GPU memory.
 
 ## Hardware & Model Selection Notes
 
